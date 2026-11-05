@@ -27,6 +27,10 @@ for password in passwords:
     print("failed, authentication rejected\n")
     log.write(f"{password} is not the right password\n")
     time.sleep(1)
+  
+  except paramiko.SSHException:
+    print("Connection Error")
+    log.write("There was a connection error")
 
   finally:
     client.close()
